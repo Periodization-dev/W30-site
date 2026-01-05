@@ -32,7 +32,9 @@ Route::get('/pricing', function () {
 });
 
 Route::get('/download', function () {
-    return view('pages.download');
+    return view('pages.download', [
+        'downloadLinks' => \App\Models\DownloadLink::where('is_active', true)->orderBy('sort_order')->get()
+    ]);
 });
 
 Route::get('/contact', function () {
