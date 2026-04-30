@@ -1,101 +1,103 @@
-# w30.fit - Premium Fitness Platform
+# w30.fit
 
-A high-performance, dark-themed fitness brand website built with **Laravel 11**, **FilamentPHP v4**, and **Tailwind CSS v4**.
+A fitness platform built with Laravel 11, Filament v4, and Tailwind CSS v4.
 
-## 🚀 Key Features
+## Overview
 
-*   **Premium Aesthetic**: Custom "Gravity" Design System featuring deep dark modes and neon accents.
-*   **Dynamic CMS**: Fully integrated Filament Admin Panel for managing content.
-    *   **Testimonials**: Manage user stories with avatar uploads and visibility toggles.
-    *   **Pricing Plans**: Dynamic pricing tables with JSON-based feature lists.
-    *   **FAQs**: Manageable questions and answers.
-*   **Performance**: Optimized Blade components and Vite-powered assets.
-*   **Responsive**: Mobile-first design using Tailwind's utility-first approach.
+This project provides a dark-themed, high-performance web presence for fitness brands. It includes a fully functional content management system powered by Filament to handle testimonials, pricing plans, and FAQs dynamically. The frontend leverages custom Blade components styled with Tailwind CSS for mobile responsiveness and optimized performance.
 
-## 🛠 Tech Stack
+## Technology Stack
 
-*   **Framework**: Laravel 11
-*   **Admin Panel**: FilamentPHP v4
-*   **Styling**: Tailwind CSS v4 (Custom Configuration)
-*   **Frontend**: Blade Templates + Alpine.js
-*   **Bundler**: Vite
+- Framework: Laravel 11
+- Admin Panel: FilamentPHP v4
+- Styling: Tailwind CSS v4
+- Frontend: Blade Templates and Alpine.js
+- Assets: Vite
 
-## ⚙️ Installation & Setup
+## Getting Started
 
-1.  **Clone the repository**
-    ```bash
-    git clone https://github.com/your-username/w30.fit.git
-    cd w30.fit
-    ```
+Follow these instructions to set up the project locally.
 
-2.  **Install Dependencies**
-    ```bash
-    composer install
-    npm install
-    ```
+### Prerequisites
 
-3.  **Environment Setup**
-    ```bash
-    cp .env.example .env
-    php artisan key:generate
-    ```
+Ensure you have PHP, Composer, Node.js, and a database server installed.
 
-4.  **Database Setup**
-    *   Configure your database credentials in `.env`.
-    *   Run migrations:
-    ```bash
-    php artisan migrate
-    ```
+### Installation
 
-5.  **Storage Setup** (Critical for Images)
-    ```bash
-    php artisan storage:link
-    ```
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/Periodization-dev/W30-site
+   cd W30-site
+   ```
 
-6.  **Admin User Creation**
-    Create your first admin user to access the CMS:
-    ```bash
-    php artisan make:filament-user
-    ```
+2. Install PHP and Node dependencies:
+   ```bash
+   composer install
+   npm install
+   ```
 
-## ⚠️ Important Configuration
+3. Configure your environment:
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-### APP_URL setting
-For images to display correctly in the Admin Panel and on the Frontend while running locally, you **MUST** set the `APP_URL` in your `.env` file to match your local server address (usually port 8000).
+4. Set up the database:
+   Update `.env` with your database credentials, then run the migrations.
+   ```bash
+   php artisan migrate
+   ```
+
+5. Link storage directory:
+   This step is required for image uploads to work properly.
+   ```bash
+   php artisan storage:link
+   ```
+
+6. Create an admin user:
+   You will need an admin account to access the Filament dashboard.
+   ```bash
+   php artisan make:filament-user
+   ```
+
+### Important: Local Image Configuration
+
+To ensure images load correctly locally, verify that the `APP_URL` in your `.env` matches your local server address (e.g., `http://127.0.0.1:8000`). Using `http://localhost` can cause pathing issues with uploaded files.
 
 ```ini
 APP_URL=http://127.0.0.1:8000
 ```
-*If this is set to `http://localhost`, image uploads may link to the wrong path.*
 
-## 🏃‍♂️ Running Locally
+## Running the Application
 
-1.  **Start the Vite Dev Server** (for CSS/JS assets)
-    ```bash
-    npm run dev
-    ```
+You will need two terminal tabs to run both the asset bundler and the PHP server.
 
-2.  **Start the Laravel Server**
-    ```bash
-    php artisan serve
-    ```
+1. Start Vite to compile frontend assets:
+   ```bash
+   npm run dev
+   ```
 
-3.  Access the site at `http://127.0.0.1:8000`.
-4.  Access the admin panel at `http://127.0.0.1:8000/admin`.
+2. Start the local Laravel development server:
+   ```bash
+   php artisan serve
+   ```
 
-## 🎨 Gravity Design System
+The application will be available at `http://127.0.0.1:8000`.
+You can access the admin dashboard at `http://127.0.0.1:8000/admin`.
 
-The project uses a set of custom Blade components located in `resources/views/components/gravity/`.
+## Gravity Design System
 
-*   `<x-gravity.layout>`: Main application wrapper with Nav and Footer.
-*   `<x-gravity.section>`: Standard vertical spacing wrapper.
-*   `<x-gravity.card>`: Dark, bordered card component.
-*   `<x-gravity.button>`: Primary (Neon) and Secondary buttons.
-*   `<x-gravity.heading>`: Standardized typography.
+The frontend relies on a custom design system implemented as Blade components in `resources/views/components/gravity/`. Key components include:
 
-## 📂 Project Structure
+- `<x-gravity.layout>`: The primary layout wrapper containing the navigation bar and footer.
+- `<x-gravity.section>`: Standardized section wrapper for vertical spacing.
+- `<x-gravity.card>`: A dark-themed, bordered card component.
+- `<x-gravity.button>`: Buttons available in primary (neon) and secondary variants.
+- `<x-gravity.heading>`: Standardized typography elements.
 
-*   `app/Filament/Resources`: Defines the Admin Panel CRUD interfaces.
-*   `app/Models`: Eloquent models (Testimonial, PricingPlan, Faq).
-*   `resources/views/pages`: Public-facing website pages.
-*   `routes/web.php`: Route definitions injecting dynamic data.
+## Project Structure
+
+- `app/Filament/Resources`: Contains the logic for the Filament Admin Panel CRUD operations.
+- `app/Models`: The core Eloquent models (Testimonial, PricingPlan, Faq).
+- `resources/views/pages`: The public-facing views of the website.
+- `routes/web.php`: Defines the routes and binds them to the dynamic data provided by the CMS.

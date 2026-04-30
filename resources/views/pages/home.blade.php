@@ -27,7 +27,7 @@
                 </x-gravity.heading>
                 <x-gravity.text size="lg" class="mb-8 max-w-lg mx-auto md:mx-0">
                     The advanced fitness platform for data-driven athletes. Track periodization, analyze performance,
-                    and optimize recovery with AI-powered insights.
+                    and optimize recovery with advanced analytics.
                 </x-gravity.text>
                 <div class="flex flex-col sm:flex-row items-center justify-center md:justify-start gap-4">
                     <div class="flex flex-col gap-2 w-full sm:w-auto">
@@ -124,8 +124,8 @@
                             d="M13 10V3L4 14h7v7l9-11h-7z"></path>
                     </svg>
                 </div>
-                <x-gravity.heading level="h3" size="lg" class="mb-2">AI-Driven Insights</x-gravity.heading>
-                <x-gravity.text size="sm">Machine learning models that adapt to your fatigue levels and suggest
+                <x-gravity.heading level="h3" size="lg" class="mb-2">Advanced Analytics</x-gravity.heading>
+                <x-gravity.text size="sm">Data models that adapt to your fatigue levels and suggest
                     real-time adjustments.</x-gravity.text>
             </x-gravity.card>
 

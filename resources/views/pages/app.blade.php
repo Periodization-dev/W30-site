@@ -45,7 +45,7 @@
                 <!-- Icon Placeholder -->
                 <div
                     class="w-16 h-16 rounded-full bg-white text-red-500 font-bold flex items-center justify-center text-2xl mb-4">
-                    ♥</div>
+                    +</div>
                 <h3 class="font-bold text-white">Apple Health</h3>
             </x-gravity.card>
         </div>

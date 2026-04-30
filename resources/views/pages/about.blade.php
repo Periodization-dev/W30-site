@@ -26,7 +26,7 @@
                 </x-gravity.text>
                 <x-gravity.text>
                     We built w30.fit to bridge the gap between raw data and actionable advice. Whether you're training
-                    for your first 5K or qualifying for Kona, our AI engine adapts to you.
+                    for your first 5K or qualifying for Kona, our platform adapts to you.
                 </x-gravity.text>
             </div>
             <div class="relative">
